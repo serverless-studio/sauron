@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import ErrorSuppressionDashboard from './pages/ErrorSuppressionDashboard';
+import SlackChannelOverridesDashboard from './pages/SlackChannelOverridesDashboard';
 import NotFound from './pages/NotFound';
 import LayoutWrapper from './layoutWrapper';
 
@@ -12,6 +13,10 @@ const App = () => (
         <LayoutWrapper>
           <Routes>
             <Route path="/" element={<ErrorSuppressionDashboard />} />
+            <Route
+              path="/slack-channel-overrides"
+              element={<SlackChannelOverridesDashboard />}
+            />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </LayoutWrapper>
