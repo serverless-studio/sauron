@@ -1,14 +1,31 @@
-import { LogFormat } from '../../helpers/logs/types';
+import { LogFormat } from '@sauron/types';
 
-export const generateMessageBlocks = ({
-  functionName,
-  eventFilter,
-  link,
-  logEvents,
-  logStream,
-  serviceName,
-  timestamp,
-}: LogFormat) => [
+export const generateMessageBlocks = (
+  {
+    functionName,
+    eventFilter,
+    link,
+    logEvents,
+    logStream,
+    serviceName,
+    timestamp,
+  }: LogFormat,
+  options?: { warningMessage?: string },
+) => [
+  ...(options?.warningMessage
+    ? [
+        {
+          type: 'section',
+          text: {
+            type: 'mrkdwn',
+            text: `:warning: *Warning: ${options.warningMessage}* :warning:`,
+          },
+        },
+        {
+          type: 'divider',
+        },
+      ]
+    : []),
   {
     type: 'section',
     text: {
