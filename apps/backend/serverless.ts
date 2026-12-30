@@ -2,7 +2,7 @@ import type { AWS } from 'osls';
 
 import {
   API_GATEWAY_ALLOWED_IPS,
-  ENV, REGION, SERVICE_NAME, IS_MAIN_REGION,
+  ENV, REGION, SERVICE_NAME, IS_MAIN_REGION, SAURON_MAIN_REGION,
 } from './env';
 import policies from './src/awsResources/policies';
 import roles from './src/awsResources/roles';
@@ -34,6 +34,7 @@ const serverlessConfiguration: AWS = {
       AWS_NODEJS_CONNECTION_REUSE_ENABLED: '1',
       NODE_OPTIONS: '--enable-source-maps --stack-trace-limit=1000',
       REGION,
+      SAURON_MAIN_REGION,
       ENV,
     },
   },
@@ -61,14 +62,12 @@ const serverlessConfiguration: AWS = {
       } : {}),
     },
     Outputs: {
-      ...(IS_MAIN_REGION ? {
-        lambdaLogListenerRole: {
-          Value: { 'Fn::GetAtt': [logListener.name, 'Arn'] },
-          Export: {
-            Name: scopeResourceNameToService('lambdaLogListenerRoleArn'),
-          },
+      lambdaLogListenerRole: {
+        Value: logListener.arn,
+        Export: {
+          Name: scopeResourceNameToService('lambdaLogListenerRoleArn'),
         },
-      } : {}),
+      },
     },
   },
 };

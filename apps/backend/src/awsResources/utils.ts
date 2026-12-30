@@ -27,6 +27,10 @@ export const generateCustomerManagedPolicyArn = (policyName) => (
   `arn:aws:iam::${ACCOUNT_ID}:policy/${policyName}`
 );
 
+export const generateRoleArn = (roleName: string) => (
+  `arn:aws:iam::${ACCOUNT_ID}:role/${roleName}`
+);
+
 export const getLambdaRole = (roleName: string) => (
-  IS_MAIN_REGION ? roleName : `arn:aws:iam::${ACCOUNT_ID}:role/${roleName}`
+  IS_MAIN_REGION ? roleName : generateRoleArn(roleName)
 );
