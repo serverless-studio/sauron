@@ -1,5 +1,5 @@
 import {
-  ACCOUNT_ID, REGION,
+  ACCOUNT_ID,
 } from '../../../env';
 import { generateCustomerManagedPolicyArn, scopeResourceNameToService } from '../utils';
 
@@ -24,7 +24,7 @@ export default {
                 'logs:CreateLogGroup',
               ],
               Resource: [
-                `arn:aws:logs:${REGION}:${ACCOUNT_ID}:log-group:/aws/lambda/*:*`,
+                `arn:aws:logs:*:${ACCOUNT_ID}:log-group:/aws/lambda/*:*`,
               ],
               Effect: 'Allow',
             },
@@ -34,7 +34,7 @@ export default {
                 'logs:PutLogEvents',
               ],
               Resource: [
-                `arn:aws:logs:${REGION}:${ACCOUNT_ID}:log-group:/aws/lambda/*:*:*`,
+                `arn:aws:logs:*:${ACCOUNT_ID}:log-group:/aws/lambda/*:*:*`,
               ],
               Effect: 'Allow',
             },

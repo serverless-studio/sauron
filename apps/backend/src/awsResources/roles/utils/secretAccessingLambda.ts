@@ -3,13 +3,14 @@ import {
   basicLambdaExecute,
   secretsManagerRead,
 } from '../../policies';
-import { scopeResourceNameToService } from '../../utils';
+import { generateRoleArn, scopeResourceNameToService } from '../../utils';
 
 export default (extensionName: string, extraPolicies: { name: string }[]) => {
   const NAME = scopeResourceNameToService(`dbAccess-${extensionName}`);
 
   return {
     name: NAME,
+    arn: generateRoleArn(NAME),
     resource: {
       [NAME]: {
         Type: 'AWS::IAM::Role',
